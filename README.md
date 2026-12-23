@@ -1,50 +1,71 @@
+[README.md](https://github.com/user-attachments/files/36779458/README.md)
 # Dad's Autoprocessor
 
-Version 1.0.0 (release candidate)
+**Version 1.0.0**
 
-An automated RGB astrophotography processing script for PixInsight. It provides optional RGB balancing, gradient correction, automated plate solving and optional SPCC, star removal, stretching, denoising, recombination, and finishing adjustments. Choose full processing or one of two intermediate stopping points. A copyable summary records settings, results and skipped steps.
+An automated RGB astrophotography processing script for PixInsight, designed to simplify the workflow from a linear RGB master image to a finished image while giving you control over the processing stages and final appearance.
+
+## Features
+
+- Optional RGB channel splitting, LinearFit and recombination
+- Automatic Background Extraction and optional GradientCorrection
+- BlurXTerminator correction and sharpening
+- Automatic ImageSolver and optional SPCC using your own saved process settings
+- StarNet2 star removal and adjustable stars-only stretching
+- Multiscale Adaptive Stretch with adjustable target background and aggressiveness
+- NoiseXTerminator noise reduction
+- Star and starless image recombination
+- Optional SCNR green noise reduction
+- Adjustable overall colour saturation and brightness
+- A live processing plan and a copyable completion report with selected settings, process results and errors
+
+You can choose to run the entire workflow or stop at either of these intermediate stages:
+
+- After RGB splitting, LinearFit and recombination
+- After the stars-only stretch and AutoSTF reset, before Multiscale Adaptive Stretch
+
+The original master image and other open images are intended to remain open. Save important work before running automated processing.
 
 ## Requirements
 
-- PixInsight 1.9.6, build 1723 or later in the 1.9.6 series. The update index currently targets this series. This release uses the official installed ImageSolver engine library; do not copy ImageSolver.js or ImageSolverDialog.js beside it.
-- BlurXTerminator and NoiseXTerminator (installed and licensed separately, using versions compatible with the script's settings).
-- StarNet2 installed.
-- A linear, integrated RGB master image.
-- For optional SPCC: configure the Gaia databases appropriate for your PixInsight setup, image metadata/plate solving, and save a SpectrophotometricColorCalibration process icon with the identifier `SPCC` in the workspace, using your own camera, filter and other settings.
+- PixInsight 1.9.6, build 1723 or later in the 1.9.6 series
+- BlurXTerminator
+- NoiseXTerminator
+- StarNet2
+- A linear, integrated RGB master image
 
-The script does not bundle PixInsight or any third-party process, model, or licensed software.
+The third-party processes must be installed separately. Dad's Autoprocessor uses PixInsight's built-in ImageSolver engine.
 
-## Installation using PixInsight updates
+## Installation
 
-1. Open **Resources > Updates > Manage Repositories**.
-2. Add the raw GitHub URL below, substituting the actual GitHub account name (and repository name if different). Keep the trailing slash:
+1. Open PixInsight and navigate to **Resources > Updates > Manage Repositories**.
+2. Click **Add** and enter the following repository address:
 
-   `https://raw.githubusercontent.com/YOUR-USERNAME/DadsAutoprocessor/main/updates/`
+   `https://raw.githubusercontent.com/AlanJohnston1984/DadsAutoprocessor/main/updates/`
 
-3. Confirm, then choose **Resources > Updates > Check for Updates**.
-4. Select the Dad's Autoprocessor package, apply the update, and restart PixInsight.
-5. Open **Script > Utilities > Dads Autoprocessor**. If necessary, regenerate feature scripts. Remove any obsolete manually registered duplicate of Dad's Autoprocessor.
+3. Confirm and go to **Resources > Updates > Check for Updates**.
+4. Select the Dad's Autoprocessor package, install the update and restart PixInsight.
+5. Open **Script > Utilities > Dads Autoprocessor**.
 
-This candidate is **unsigned**. PixInsight may warn or refuse installation/execution based on its security settings. Review the source and trust only repositories you recognise. The publisher has not yet obtained a PixInsight developer signing identity.
+The repository is currently unsigned. PixInsight may display a security warning. Review the available source code before deciding whether to trust it.
 
-## Test before general release
+## Using SPCC
 
-The previous script's processing workflow was tested by the author. This candidate uses the installed ImageSolver library instead of local copies of the ImageSolver wrapper and dialog. That dependency change and installation through the updater need to be tested in PixInsight. Run it on a disposable copy of your master with a second unrelated image open, ensure both original images remain open, and verify ImageSolver, SPCC, the processing summary and both early stops.
+To use automatic Spectrophotometric Color Calibration (SPCC):
 
-The original master and other open images are intended to remain open. Save important images before running any automation. Intermediate images are cleaned up; an ABE background model may remain open.
+1. Configure SPCC with the correct settings for your camera and filters.
+2. Create a SPCC process icon in the PixInsight workspace and set its identifier to exactly `SPCC`.
+3. Make sure the required Gaia catalogues and plate-solving configuration are available.
+4. Enable **Run SPCC automatically after ImageSolver** in Dad's Autoprocessor.
 
-## Publish to GitHub
+SPCC is skipped if ImageSolver is unsuccessful or the saved SPCC icon is unavailable. No camera or filter settings are hard-coded.
 
-Create a public repository named `DadsAutoprocessor` on GitHub, using the `main` branch. Extract the repository bundle and upload the **contents**, including the `src`, `tools`, and `updates` directories. Keep the directory structure; do not upload the outer repository bundle as the only file. After uploading, edit this README to substitute your actual account name in the URL.
+## Using Dad's Autoprocessor
 
-Use only source files you own or have permission to distribute. The author should choose the project's distribution licence before publishing. No third-party PixInsight code is included in this repository.
+Open your linear RGB master, launch the script, choose your processing options and adjust the sliders to suit your image. The live processing plan shows the stages scheduled to run.
 
-## Future releases
+When processing finishes, the summary displays the selected settings, successful and failed processes, and skipped stages. You can copy the report to keep a record of the settings used for each image.
 
-Edit `src/scripts/DadsAutoprocessor/DadsAutoprocessor.js`, test it, update its version comment, then run the build helper with Python 3:
+## Feedback
 
-```sh
-python tools/build_release.py 1.0.1 --date YYYY-MM-DD
-```
-
-Replace YYYY-MM-DD with the release date (or omit the date option). The helper generates the new installation ZIP and updates the XML index and ZIP checksum. Upload the changed source, new ZIP, and updated `updates.xri` together. The index references only the latest release so older versions are not offered again. Keep older ZIPs if you want a release archive. Do not edit a published package in place; increase the version number for each update. If a signing identity is obtained, sign the script and update index using PixInsight's official signing tools as part of the release procedure.
+Suggestions, questions and bug reports are welcome through the [Issues](https://github.com/AlanJohnston1984/DadsAutoprocessor/issues) section of this repository.
