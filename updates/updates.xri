@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xri version="1.0">
+  <description>
+    <p>Dad's Autoprocessor - automated RGB astrophotography processing.</p>
+  </description>
+  <platform os="all" arch="noarch" version="1.9.6:1.9.6">
+    <package fileName="DadsAutoprocessor-v1.0.0.zip" sha1="acf3762d0d196c8bd2fac06b83d5cbdc6774d190" type="script" releaseDate="20261223">
+      <title>Dad's Autoprocessor v1.0.0</title>
+      <description>
+        <p>Requires PixInsight 1.9.6 build 1723 or later, BlurXTerminator, NoiseXTerminator and StarNet2. Includes optional RGB balancing, early stop points and copyable processing summary.</p>
+      </description>
+    </package>
+  </platform>
+</xri>
